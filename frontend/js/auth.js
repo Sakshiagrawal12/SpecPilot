@@ -167,6 +167,10 @@ function signOut() {
     );
 
 
+    localStorage.removeItem("selected_project_id");
+    localStorage.removeItem("selected_project_name");
+    localStorage.removeItem("agent_thread_id");
+
     // Redirect to login
 
     window.location.href =

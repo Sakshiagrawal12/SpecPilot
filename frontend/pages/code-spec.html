@@ -1,46 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="h-full bg-background" lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code Spec | SpecPilot</title>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <script src="../js/config.js"></script>
+    <title>SpecPilot - Code Spec</title>
+
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <script src="../js/workspace-theme.js"></script>
+    <link rel="stylesheet" href="../css/workspace.css">
 <style>
   :root {
-    --bg: #f8f9fb; --card: #ffffff; --ink: #1c2530; --muted: #5d6b7a; --line: #dfe3ea;
-    --primary: #4338ca; --primary-ink: #ffffff; --primary-soft: #eceafb;
+    --bg: #f7f9fb; --card: #ffffff; --ink: #191c1e; --muted: #464554; --line: #c7c4d7;
+    --primary: #2a14b4; --primary-ink: #ffffff; --primary-soft: #eceafb;
     --bad: #b3261e; --bad-soft: #fbe9e7; --good: #1f7a46; --warn: #b4531a;
     --code-bg: #101820; --code-ink: #d6e2ee;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151c; --card: #1a1f29; --ink: #e6eaf0; --muted: #9aa6b5; --line: #2c3442;
-      --primary: #8b86f0; --primary-ink: #12151c; --primary-soft: #272a4a;
-      --bad: #ff8a80; --bad-soft: #3a1f1d; --good: #6fd09a; --warn: #f0a070;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 90px; }
-  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .back { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; border: 0; background: none; cursor: pointer; font: inherit; }
-  .back:hover { background: var(--primary-soft); color: var(--primary); }
-  h1 { font-size: 24px; margin: 0; }
-  .sub { color: var(--muted); margin: 2px 0 0; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(15,23,42,.04); }
-  .card h2 { font-size: 16px; margin: 0 0 4px; }
+  .card { margin-bottom: 24px; overflow-wrap: anywhere; }
+  .card h2 { font: 600 24px/32px "Hanken Grotesk"; margin: 0 0 4px; }
   .muted { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
   .tabs { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin-bottom: 16px; }
   .tabs button { border: 0; background: none; color: var(--muted); font: inherit; padding: 7px 16px; border-radius: 8px; cursor: pointer; }
   .tabs button[aria-selected="true"] { background: var(--primary); color: var(--primary-ink); }
-  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 5px; }
+  .card label { font-family: "Hanken Grotesk"; display: block; font-size: 13px; color: var(--muted); margin: 12px 0 5px; }
   input[type=text], input[type=password] { width: 100%; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
-  input[type=file] { font: inherit; color: var(--ink); }
+  input[type=file] { max-width: 100%; font: inherit; color: var(--ink); }
   input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .check { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--ink); font-size: 14px; cursor: pointer; }
+  .card .check { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--ink); font-size: 14px; cursor: pointer; }
   .private-box { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--primary); border-radius: 8px; background: var(--bg); }
-  .private-box ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--primary); color: var(--primary-ink); font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-top: 16px; }
+  .private-box ol { list-style: decimal; margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+  .btn { margin-top: 16px; }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
   .msg { margin-top: 14px; padding: 10px 12px; border-radius: 8px; display: none; font-size: 14px; }
   .msg.show { display: block; }
@@ -68,7 +76,7 @@
   pre { background: var(--code-bg); color: var(--code-ink); padding: 10px 12px; border-radius: 8px; overflow: auto; max-height: 320px; font-size: 12.5px; margin: 10px 0 0; }
   ul.plain { margin: 6px 0 0; padding-left: 20px; }
   .note { font-size: 13px; color: var(--muted); }
-  .material-symbols-outlined { font-size: 20px; vertical-align: middle; }
+
   .spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; display: none; }
   .btn.busy .spin { display: inline-block; }
   @media (prefers-reduced-motion: no-preference) { .spin { animation: spin .8s linear infinite; } }
@@ -76,19 +84,28 @@
   [hidden] { display: none !important; }
 </style>
 </head>
-<body>
-<div class="wrap">
 
-  <div class="top">
-    <button class="back" id="backBtn" type="button"><span class="material-symbols-outlined">arrow_back</span>Back</button>
-    <div>
-      <h1>Code Spec</h1>
-      <p class="sub" id="projectLine">Connect a codebase and see what it does.</p>
+<body class="bg-background text-on-background font-body-md min-h-screen flex text-body-md overflow-x-hidden">
+    <div class="flex-1 flex flex-col min-h-screen md:ml-sidebar-width mobile-main-content">
+        <header class="sticky top-0 z-10 flex items-center gap-3 px-margin-mobile md:px-margin-desktop py-3 bg-surface-container-lowest/90 backdrop-blur border-b border-outline-variant">
+            <a class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary" href="dashboard.html">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span> Dashboard
+            </a>
+        </header>
+        <script src="../js/auth.js"></script>
+        <script src="../js/workspace-nav.js"></script>
+        <script src="../js/sidebar.js"></script>
+
+        <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div class="min-w-0">
+        <h2 class="font-headline-xl text-headline-xl text-on-surface break-words">Code Spec</h2>
+        <p id="projectLine" class="font-body-md text-body-md text-on-surface-variant mt-1">Connect a codebase and see what it does.</p>
     </div>
-  </div>
-
+    <button class="workspace-secondary" id="backBtn" type="button"><span class="material-symbols-outlined">arrow_back</span>Back</button>
+</div>
   <!-- ===================== SOURCE ===================== -->
-  <section class="card">
+  <section class="card workspace-card">
     <h2>Connect your code</h2>
     <p class="muted">SpecPilot reads the code without running it, and deletes the downloaded copy as soon as the analysis is built.</p>
 
@@ -120,15 +137,14 @@
       <input type="file" id="zipFile" accept=".zip">
     </div>
 
-    <button class="btn" id="analyzeBtn" type="button"><span class="spin"></span><span id="analyzeLabel">Analyze code</span></button>
+    <button class="btn workspace-primary" id="analyzeBtn" type="button"><span class="spin"></span><span id="analyzeLabel">Analyze code</span></button>
     <div class="msg" id="msg" role="status"></div>
   </section>
 
   <!-- ===================== RESULTS ===================== -->
-  <div id="results"></div>
-
-</div>
-
+  <div id="results" class="scroll-mt-24"></div>
+        </main>
+    </div>
 <script>
 (function () {
   "use strict";
@@ -136,9 +152,9 @@
   // =====================================================
   // CONFIG: change these to match your app
   // =====================================================
-  
+
 var CONFIG = {
-  API_BASE: "https://specpilot-1.onrender.com",
+  API_BASE: window.specPilotApi,
   LOGIN_PAGE: "../index.html",
 
   getToken: function () {
@@ -169,7 +185,7 @@ var CONFIG = {
     return e;
   }
   function card(title, sub) {
-    var c = el("section", "card");
+    var c = el("section", "card workspace-card");
     c.appendChild(el("h2", null, title));
     if (sub) c.appendChild(el("p", "muted", sub));
     return c;
@@ -210,7 +226,7 @@ var CONFIG = {
 
   // ---------- header + tabs ----------
   var pid = CONFIG.getProjectId();
-  $("projectLine").textContent = pid ? "Project #" + pid + ": connect a codebase and see what it does." : "Open this page with ?project_id=...";
+  $("projectLine").textContent = pid ? "Project #" + pid + ": connect a codebase and see what it does." : "Choose a project on the dashboard to analyze its code.";
   $("backBtn").onclick = function () { history.length > 1 ? history.back() : (location.href = "agent.html?project_id=" + encodeURIComponent(pid)); };
 
   function setMode(m) {

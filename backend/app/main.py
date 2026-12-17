@@ -11,7 +11,7 @@ from app.routers import audio
 from app.routers import project
 from app.routers import ai
 from app.routers import tasks
-from app.routers import auth
+from app.routers import auth, social
 from app.routers.agent import router as agent_router
 from app.routers.project import router as projects_router
 from app.routers.generation import router as generation_router
@@ -27,6 +27,7 @@ Base.metadata.create_all(
     bind=engine
 )
 origins = [
+    "https://specpilot.com",
     "http://127.0.0.1:5500",
     "http://localhost:5500",
     "https://specpilot-frontend-git-master-sakshi-8ebe.vercel.app",
@@ -86,6 +87,7 @@ app.include_router(
     auth.router
 )
 
+app.include_router(social.router)
 app.include_router(agent_router)
 
 app.include_router(projects_router)

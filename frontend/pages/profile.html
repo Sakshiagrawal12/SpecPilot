@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html class="h-full bg-background" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <script src="../js/config.js"></script>
+    <title>SpecPilot - Profile</title>
+
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <script src="../js/workspace-theme.js"></script>
+    <link rel="stylesheet" href="../css/workspace.css">
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex text-body-md overflow-x-hidden">
+    <div class="flex-1 flex flex-col min-h-screen md:ml-sidebar-width mobile-main-content">
+        <header class="sticky top-0 z-10 flex items-center gap-3 px-margin-mobile md:px-margin-desktop py-3 bg-surface-container-lowest/90 backdrop-blur border-b border-outline-variant">
+            <a class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary" href="dashboard.html">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span> Dashboard
+            </a>
+        </header>
+        <script src="../js/auth.js"></script>
+        <script src="../js/workspace-nav.js"></script>
+        <script src="../js/sidebar.js"></script>
+
+        <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div class="min-w-0">
+        <h2 class="font-headline-xl text-headline-xl text-on-surface break-words">My Profile</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">View your account details and projects.</p>
+    </div>
+
+</div>
+
+<section class="workspace-card flex flex-wrap items-center gap-5" aria-label="Account">
+    <div id="avatar" class="grid place-items-center w-16 h-16 rounded-full bg-primary-fixed text-primary font-headline-md text-headline-md" aria-hidden="true"></div>
+    <div class="flex-1 min-w-[min(100%,12rem)] break-words">
+        <h3 id="name" class="font-headline-md text-headline-md"></h3>
+        <p id="email" class="font-body-sm text-body-sm text-on-surface-variant"></p>
+        <p id="accountSource" class="font-label-sm text-label-sm text-primary mt-2"></p>
+    </div>
+    <button data-signout class="workspace-secondary text-error">Sign out</button>
+</section>
+<p role="status" id="profileStatus"></p>
+<section class="workspace-card mt-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="font-headline-md text-headline-md">My projects <span id="count" class="text-on-surface-variant"></span></h3>
+        <a href="create-project.html" class="workspace-primary"><span class="material-symbols-outlined text-[18px]">add</span>New Project</a>
+    </div>
+    <p id="projectStatus" class="text-on-surface-variant" role="status">Loading projects…</p>
+    <ul id="projects" class="mt-4"></ul>
+</section>
+        </main>
+    </div>
+<script type="module" src="../js/profile.js"></script>
+</body>
+</html>

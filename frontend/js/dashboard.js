@@ -2,7 +2,7 @@ console.log("=================================");
 console.log("DASHBOARD JS LOADED");
 console.log("=================================");
 
-const API_URL = "https://specpilot-1.onrender.com";
+const API_URL = window.specPilotApi;
 
 // =========================================================
 // GLOBAL STATE
@@ -25,8 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Buttons
-    setupNewProjectButtons();
+
 
     // Navigation
     setupNavigation();
@@ -37,8 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Grid / List
     setupViewToggle();
 
-    // User profile
-    setupUserProfile();
+
 
     // Load projects
     loadProjects();
@@ -85,39 +83,6 @@ function checkAuthentication() {
     );
 
     return true;
-}
-
-
-// =========================================================
-// NEW PROJECT BUTTON
-// =========================================================
-
-function setupNewProjectButtons() {
-
-    const newProjectBtn =
-        document.getElementById("newProjectBtn");
-
-
-    if (newProjectBtn) {
-
-        newProjectBtn.addEventListener(
-            "click",
-            function (event) {
-
-                event.preventDefault();
-
-                console.log(
-                    "New Project button clicked."
-                );
-
-                window.location.href =
-                    "create-project.html";
-
-            }
-        );
-
-    }
-
 }
 
 
@@ -1915,303 +1880,6 @@ function addCreateProjectCard() {
 
 
     projectGrid.appendChild(card);
-
-}
-
-
-// =========================================================
-// USER PROFILE
-// =========================================================
-
-function setupUserProfile() {
-
-    const userProfileBtn =
-        document.getElementById(
-            "userProfileBtn"
-        );
-
-    const profileDropdown =
-        document.getElementById(
-            "profileDropdown"
-        );
-
-    const signOutBtn =
-        document.getElementById(
-            "signOutBtn"
-        );
-
-    const profileArrow =
-        document.getElementById(
-            "profileArrow"
-        );
-
-
-    // -----------------------------------------------------
-    // LOAD USER
-    // -----------------------------------------------------
-
-    loadUserProfile();
-
-
-    // -----------------------------------------------------
-    // PROFILE CLICK
-    // -----------------------------------------------------
-
-    if (
-        userProfileBtn &&
-        profileDropdown
-    ) {
-
-        userProfileBtn.addEventListener(
-            "click",
-            function (event) {
-
-                event.stopPropagation();
-
-                profileDropdown.classList.toggle(
-                    "hidden"
-                );
-
-
-                if (profileArrow) {
-
-                    profileArrow.classList.toggle(
-                        "rotate-180"
-                    );
-
-                }
-
-            }
-        );
-
-    }
-
-
-    // -----------------------------------------------------
-    // CLICK OUTSIDE
-    // -----------------------------------------------------
-
-    document.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                profileDropdown &&
-                userProfileBtn &&
-                !userProfileBtn.contains(
-                    event.target
-                ) &&
-                !profileDropdown.contains(
-                    event.target
-                )
-            ) {
-
-                profileDropdown.classList.add(
-                    "hidden"
-                );
-
-
-                if (profileArrow) {
-
-                    profileArrow.classList.remove(
-                        "rotate-180"
-                    );
-
-                }
-
-            }
-
-        }
-    );
-
-
-    // -----------------------------------------------------
-    // SIGN OUT
-    // -----------------------------------------------------
-
-    if (signOutBtn) {
-
-        signOutBtn.addEventListener(
-            "click",
-            function () {
-
-                console.log(
-                    "Signing out..."
-                );
-
-
-                localStorage.removeItem(
-                    "access_token"
-                );
-
-                localStorage.removeItem(
-                    "user"
-                );
-
-                localStorage.removeItem(
-                    "user_id"
-                );
-
-                localStorage.removeItem(
-                    "selected_project_id"
-                );
-
-
-                window.location.href =
-                    "../index.html";
-
-            }
-        );
-
-    }
-
-}
-
-
-// =========================================================
-// LOAD USER PROFILE
-// =========================================================
-
-function loadUserProfile() {
-
-    const userData =
-        localStorage.getItem("user");
-
-
-    if (!userData) {
-        return;
-    }
-
-
-    try {
-
-        const user =
-            JSON.parse(userData);
-
-
-        console.log(
-            "Logged in user:",
-            user
-        );
-
-
-        const name =
-            user.name ||
-            user.username ||
-            "User";
-
-
-        const email =
-            user.email ||
-            "User account";
-
-
-        const role =
-            user.role ||
-            "Project Member";
-
-
-        // -------------------------------------------------
-        // PROFILE NAME
-        // -------------------------------------------------
-
-        const userName =
-            document.getElementById(
-                "userName"
-            );
-
-
-        if (userName) {
-
-            userName.textContent =
-                name;
-
-        }
-
-
-        // -------------------------------------------------
-        // ROLE
-        // -------------------------------------------------
-
-        const userRole =
-            document.getElementById(
-                "userRole"
-            );
-
-
-        if (userRole) {
-
-            userRole.textContent =
-                role;
-
-        }
-
-
-        // -------------------------------------------------
-        // DROPDOWN NAME
-        // -------------------------------------------------
-
-        const dropdownUserName =
-            document.getElementById(
-                "dropdownUserName"
-            );
-
-
-        if (dropdownUserName) {
-
-            dropdownUserName.textContent =
-                name;
-
-        }
-
-
-        // -------------------------------------------------
-        // DROPDOWN EMAIL
-        // -------------------------------------------------
-
-        const dropdownUserEmail =
-            document.getElementById(
-                "dropdownUserEmail"
-            );
-
-
-        if (dropdownUserEmail) {
-
-            dropdownUserEmail.textContent =
-                email;
-
-        }
-
-
-        // -------------------------------------------------
-        // USER INITIAL
-        // -------------------------------------------------
-
-        const userProfileInitial =
-            document.getElementById(
-                "userProfileInitial"
-            );
-
-
-        if (userProfileInitial) {
-
-            userProfileInitial.textContent =
-                name
-                    .trim()
-                    .charAt(0)
-                    .toUpperCase() || "U";
-
-        }
-
-    }
-    catch (error) {
-
-        console.error(
-            "Unable to read user information:",
-            error
-        );
-
-    }
 
 }
 

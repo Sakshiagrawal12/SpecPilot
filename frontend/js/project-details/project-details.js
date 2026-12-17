@@ -1,4 +1,3 @@
-import { loadUserProfile, setupUserProfile } from "./profile.js";
 import { renderDescription } from "./description.js";
 import { renderPRD } from "./prd.js";
 import { displayTasks } from "./tasks.js";
@@ -17,7 +16,7 @@ console.log(
 );
 console.log("Access token exists:", !!localStorage.getItem("access_token"));
 console.log("=================================");
-const API_URL = "https://specpilot-1.onrender.com";
+const API_URL = window.specPilotApi;
 
 let currentProject = null;
 let generatedContent = null;
@@ -39,8 +38,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     setupButtons();
     setupTabs();
     setupEditButtons();
-    setupUserProfile();
-    loadUserProfile();
 
     await loadProject();
 });
@@ -201,7 +198,8 @@ function displayProject(project) {
     if (projectContent) projectContent.classList.remove("hidden");
 
     setText("projectName", project.project_name || "Untitled Project");
-    setText("breadcrumbProjectName", project.project_name || "Project");
+    setText("sidebarProjectName", project.project_name || "Project");
+    localStorage.setItem("selected_project_name", project.project_name || "Project");
     setText("projectIdText", project.id ? `Project ID: ${project.id}` : "");
     setText("projectShortDescription", project.business_objective || "No business objective provided.");
 }
@@ -830,6 +828,12 @@ async function generateSprint() {
 // =========================================================
 
 function setupNavigation() {
+    const id = getProjectId();
+    if (id) {
+        for (const linkId of ["editProjectLink", "projectFeedbackLink"]) {
+            document.getElementById(linkId).href += "?id=" + encodeURIComponent(id);
+        }
+    }
     const backButton = document.getElementById("backButton");
     if (backButton) {
         backButton.addEventListener("click", () => {
@@ -837,12 +841,7 @@ function setupNavigation() {
         });
     }
 
-    const newProjectButton = document.getElementById("newProjectBtn");
-    if (newProjectButton) {
-        newProjectButton.addEventListener("click", () => {
-            window.location.href = "create-project.html";
-        });
-    }
+
 }
 
 // =========================================================

@@ -1,173 +1,34 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html class="h-full bg-background" lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-    <title>SpecPilot - AI Agent</title>
+    <script src="../js/config.js"></script>
+    <title>SpecPilot - SpecPilot Agent</title>
 
-    <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Material Icons -->
+    <!-- Material Symbols -->
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet"
-    >
+    />
 
-    <script>
-        tailwind.config = {
-            darkMode: "class",
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
 
-            theme: {
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet"
+    />
 
-                extend: {
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-                    colors: {
-
-                        "on-secondary": "#ffffff",
-                        "on-primary-fixed-variant": "#372abf",
-                        "on-error": "#ffffff",
-                        "tertiary-fixed-dim": "#b9c8de",
-                        "on-surface": "#191c1e",
-                        "on-primary": "#ffffff",
-                        "on-secondary-fixed-variant": "#38485d",
-                        "primary-container": "#4338ca",
-                        "secondary-container": "#d0e1fb",
-                        "inverse-primary": "#c3c0ff",
-                        "secondary": "#505f76",
-                        "on-error-container": "#93000a",
-                        "background": "#f7f9fb",
-                        "error-container": "#ffdad6",
-                        "surface-tint": "#5148d7",
-                        "on-surface-variant": "#464554",
-                        "secondary-fixed": "#d3e4fe",
-                        "secondary-fixed-dim": "#b7c8e1",
-                        "tertiary-fixed": "#d4e4fa",
-                        "on-tertiary-container": "#b7c6dc",
-                        "outline-variant": "#c7c4d7",
-                        "surface": "#f7f9fb",
-                        "on-secondary-fixed": "#0b1c30",
-                        "surface-container-low": "#f2f4f6",
-                        "primary-fixed": "#e3dfff",
-                        "on-background": "#191c1e",
-                        "surface-variant": "#e0e3e5",
-                        "surface-container-high": "#e6e8ea",
-                        "outline": "#777586",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-tertiary-fixed-variant": "#39485a",
-                        "on-primary-container": "#c1beff",
-                        "inverse-surface": "#2d3133",
-                        "on-tertiary-fixed": "#0d1c2d",
-                        "surface-container": "#eceef0",
-                        "inverse-on-surface": "#eff1f3",
-                        "primary": "#2a14b4",
-                        "surface-bright": "#f7f9fb",
-                        "surface-container-lowest": "#ffffff",
-                        "on-primary-fixed": "#100069",
-                        "primary-fixed-dim": "#c3c0ff",
-                        "tertiary": "#2d3c4d",
-                        "tertiary-container": "#445365",
-                        "error": "#ba1a1a",
-                        "on-secondary-container": "#54647a",
-                        "surface-dim": "#d8dadc",
-                        "on-tertiary": "#ffffff"
-                    },
-
-                    borderRadius: {
-                        "DEFAULT": "1rem",
-                        "lg": "2rem",
-                        "xl": "3rem",
-                        "full": "9999px"
-                    },
-
-                    spacing: {
-                        "container-max": "1280px",
-                        "unit-xs": "0.25rem",
-                        "margin-mobile": "1rem",
-                        "unit-md": "1rem",
-                        "gutter": "1.5rem",
-                        "unit-sm": "0.5rem",
-                        "unit-lg": "2rem",
-                        "sidebar-width": "260px",
-                        "margin-desktop": "2.5rem"
-                    },
-
-                    fontFamily: {
-                        "body-sm": ["Plus Jakarta Sans"],
-                        "headline-lg": ["Hanken Grotesk"],
-                        "body-md": ["Plus Jakarta Sans"],
-                        "headline-md": ["Hanken Grotesk"],
-                        "label-md": ["Hanken Grotesk"],
-                        "label-sm": ["Hanken Grotesk"],
-                        "body-lg": ["Plus Jakarta Sans"],
-                        "headline-xl": ["Hanken Grotesk"]
-                    },
-
-                    fontSize: {
-                        "body-sm": [
-                            "14px",
-                            {
-                                lineHeight: "20px",
-                                fontWeight: "400"
-                            }
-                        ],
-
-                        "headline-lg": [
-                            "32px",
-                            {
-                                lineHeight: "40px",
-                                letterSpacing: "-0.01em",
-                                fontWeight: "600"
-                            }
-                        ],
-
-                        "body-md": [
-                            "16px",
-                            {
-                                lineHeight: "24px",
-                                fontWeight: "400"
-                            }
-                        ],
-
-                        "headline-md": [
-                            "24px",
-                            {
-                                lineHeight: "32px",
-                                fontWeight: "600"
-                            }
-                        ],
-
-                        "label-md": [
-                            "14px",
-                            {
-                                lineHeight: "16px",
-                                letterSpacing: "0.05em",
-                                fontWeight: "600"
-                            }
-                        ],
-
-                        "label-sm": [
-                            "12px",
-                            {
-                                lineHeight: "14px",
-                                fontWeight: "500"
-                            }
-                        ]
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
+    <script src="../js/workspace-theme.js"></script>
+    <link rel="stylesheet" href="../css/workspace.css">
+<style>
 
         .glass-card {
 
@@ -235,323 +96,34 @@
         }
 
     </style>
-
 </head>
 
+<body class="bg-background text-on-background font-body-md h-[100dvh] flex text-body-md overflow-hidden">
+    <div class="flex-1 flex flex-col h-full md:ml-sidebar-width mobile-main-content">
+        <header class="sticky top-0 z-10 flex items-center gap-3 px-margin-mobile md:px-margin-desktop py-3 bg-surface-container-lowest/90 backdrop-blur border-b border-outline-variant">
+            <div class="relative flex-1 min-w-0 max-w-md">
+                <label class="sr-only" for="projectSelect">Project</label>
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">folder_open</span>
+                <select id="projectSelect" class="w-full truncate bg-surface-container-lowest border border-outline-variant rounded-full py-2 pl-10 pr-9 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 shadow-sm">
+                    <option value="">Select project…</option>
+                </select>
+            </div>
+        </header>
+        <script src="../js/auth.js"></script>
+        <script src="../js/workspace-nav.js"></script>
+        <script src="../js/sidebar.js"></script>
 
-<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex">
-
-
-<!-- =========================================================
-     SIDEBAR
-========================================================= -->
-
-<nav
-    class="bg-surface-container-lowest fixed left-0 top-0 h-full w-[260px] border-r border-outline-variant flex flex-col py-6 z-20"
->
-
-    <!-- LOGO -->
-
-    <div class="px-6 mb-8 flex items-center gap-3">
-
-        <div
-            class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold shadow-sm"
-        >
-
-            <span class="material-symbols-outlined">
-                rocket_launch
-            </span>
-
-        </div>
-
-        <div>
-
-            <h1
-                class="font-headline-md text-headline-md font-bold text-primary"
-            >
-                AIPM
-            </h1>
-
-            <p
-                class="font-label-sm text-label-sm text-on-surface-variant"
-            >
-                Developer Workspace
-            </p>
-
-        </div>
-
+        <main class="flex-1 min-h-0 flex flex-col p-margin-mobile md:px-margin-desktop md:pt-margin-desktop md:pb-4 max-w-container-max mx-auto w-full">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 md:mb-6">
+    <div class="min-w-0">
+        <h2 class="font-headline-xl text-[28px] leading-8 font-bold sm:text-headline-xl text-on-surface break-words">SpecPilot Agent</h2>
+        <p class="hidden lg:block font-body-md text-body-md text-on-surface-variant mt-1">Discuss project requirements and architectural decisions.</p>
     </div>
-
-
-    <!-- NAVIGATION -->
-<nav class="flex-1 px-unit-md space-y-1">
-    <a
-                href="dashboard.html"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-            >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    dashboard
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Dashboard
-                </span>
-
-            </a>
-    
-
-        
-
-
-        <a
-                href="project-details.html"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-            >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    folder_open
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Projects
-                </span>
-
-            </a>
-
-
-        <a
-            class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 border-l-4 border-primary transition-colors duration-200 shadow-sm relative overflow-hidden group"
-            
-              href="agent.html"
-        >
-
-            <span class="material-symbols-outlined">
-                smart_toy
-            </span>
-
-            <span class="font-label-md text-label-md">
-                SpecPilot Agent
-            </span>
-
-        </a>
-
-
-        <a
-                href="feedback.html"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-            >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    feedback
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Feedback
-                </span>
-
-            </a>
-
-
-
-            <!-- Settings -->
-
-            <a
-                href="#"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-            >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    settings
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Settings
-                </span>
-
-            </a>
-            
-            
-            
-    </nav>
-
-
-    <!-- NEW PROJECT -->
-
-    <div class="px-6 mt-auto">
-
-        <button
-            id="newProjectButton"
-            class="w-full py-3 bg-primary-container text-on-primary rounded-DEFAULT font-label-md text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-2 shadow-sm"
-        >
-
-            <span class="material-symbols-outlined">
-                add
-            </span>
-
-            New Project
-
-        </button>
-
-    </div>
-
-</nav>
-
-
-
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
-
-<div
-    class="flex-1 ml-[260px] flex flex-col h-full bg-surface-bright relative"
->
-
-
-<!-- =========================================================
-     TOP NAVIGATION
-========================================================= -->
-
-<header
-    class="bg-surface border-b border-outline-variant shadow-sm h-16 flex items-center justify-between px-gutter w-full z-10"
->
-
-    <div></div>
-
-
-    <div class="flex items-center gap-4">
-
-        <button
-            class="text-on-surface-variant hover:bg-surface-container-low rounded-full p-2 transition-colors"
-        >
-
-            <span class="material-symbols-outlined">
-                notifications
-            </span>
-
-        </button>
-
-
-        <button
-            class="text-on-surface-variant hover:bg-surface-container-low rounded-full p-2 transition-colors"
-        >
-
-            <span class="material-symbols-outlined">
-                help_outline
-            </span>
-
-        </button>
-
-
-        <!-- PROFILE -->
-
-       <button
-    id="userProfileBtn"
-    class="px-3 py-2 rounded-full bg-primary-container text-on-primary flex items-center justify-center gap-2 font-bold border border-outline-variant"
-    >
-    <span
-        id="userProfileInitial"
-        class="w-9 h-9 rounded-full flex items-center justify-center"
-    >
-        U
-    </span>
-
-    <span id="userProfileName">
-        User
-    </span>
-</button>
-
-    </div>
-
-</header>
-
-
-
-<!-- =========================================================
-     CHAT WORKSPACE
-========================================================= -->
-
-<main
-    class="flex-1 flex flex-col p-gutter overflow-hidden max-w-container-max mx-auto w-full"
->
-
-
-<!-- PROJECT HEADER -->
-
-<div
-    class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant"
->
-
-
-    <div>
-
-        <h2
-            class="font-headline-lg text-headline-lg text-on-surface mb-1"
-        >
-            SpecPilot Agent
-        </h2>
-
-        <p
-            class="font-body-sm text-body-sm text-on-surface-variant"
-        >
-            Your AI assistant for architectural decisions and project requirements.
-        </p>
-
-    </div>
-    <div class="flex items-center gap-3">
-        <!-- EDIT DETAILS BUTTON -->
-        <button
-            id="openEditModalBtn"
-            class="flex items-center gap-2 px-3 py-2 border border-outline-variant rounded-DEFAULT font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors shadow-sm"
-        >
-            <span class="material-symbols-outlined text-[20px]">edit</span>
-            <span>Edit Details</span>
-        </button>
+    <button id="openEditModalBtn" class="workspace-secondary"><span class="material-symbols-outlined text-[20px]">edit</span>Edit Details</button>
 </div>
-    <!-- PROJECT SELECT -->
-
-    <div class="relative">
-        
-
-        <select
-            id="projectSelect"
-            class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md rounded-DEFAULT py-2 pl-4 pr-10 focus:ring-2 focus:ring-primary-container focus:border-primary-container shadow-sm cursor-pointer"
-        >
-
-            <option value="">
-                Select Project...
-            </option>
-
-        </select>
-
-
-        <span
-            class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant"
-        >
-            expand_more
-        </span>
-
-    </div>
-
-</div>
-
-
-
-<!-- =========================================================
-     CONVERSATION
-========================================================= -->
-
 <div
     id="conversationArea"
-    class="flex-1 overflow-y-auto mb-6 pr-2 space-y-6 flex flex-col"
+    class="flex-1 min-h-0 overflow-y-auto mb-4 workspace-card space-y-6 flex flex-col"
 >
 
     <!-- EMPTY STATE -->
@@ -600,7 +172,7 @@
 ========================================================= -->
 
 <div
-    class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(15,23,42,0.05)] p-2 flex items-end gap-2 focus-within:ring-2 focus-within:ring-primary-container/20 transition-all"
+    class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(15,23,42,0.05)] p-2 flex items-end gap-1 sm:gap-2 focus-within:ring-2 focus-within:ring-primary-container/20 transition-all"
 >
 
       <button
@@ -623,7 +195,7 @@
     />
 
 
-    <div class="flex-1 min-h-[56px] relative">
+    <div class="flex-1 min-w-0 min-h-[56px] relative">
 
         <textarea
             id="messageInput"
@@ -638,7 +210,7 @@
     <button
         id="sendButton"
         type="button"
-        class="p-3 bg-primary-container text-on-primary hover:bg-primary transition-colors rounded-lg flex-shrink-0 shadow-sm flex items-center justify-center h-[48px] w-[48px] mb-1 mr-1"
+        class="p-2 sm:p-3 bg-primary text-on-primary hover:bg-primary transition-colors rounded-lg flex-shrink-0 shadow-sm flex items-center justify-center h-[48px] w-[48px] mb-1 mr-1"
     >
 
         <span
@@ -652,13 +224,13 @@
     <button
     type="button"
     id="clearConversationButton"
-    class="p-3 bg-primary-container text-on-primary hover:bg-primary transition-colors rounded-lg flex-shrink-0 shadow-sm flex items-center justify-center h-[48px] w-[48px] mb-1 mr-1"
+    class="p-2 sm:p-3 bg-primary text-on-primary hover:bg-primary transition-colors rounded-lg flex-shrink-0 shadow-sm flex items-center justify-center h-[48px] w-[48px] mb-1 mr-1"
    >
     <span class="material-symbols-outlined text-[20px]">
         delete
     </span>
 
-    
+
 </button>
 <!-- =========================================================
      PRD ACTION
@@ -698,24 +270,15 @@
     </span>
 
 </div>
-
-
-</main>
-
-</div>
-
-
-<!-- =========================================================
-     JAVASCRIPT
-========================================================= -->
-
+        </main>
+    </div>
 <script type="module" src="../js/agent.js"></script>
 
 <script src="../js/audio.js"></script>
 <script>
   window.addEventListener("load", function () {
     SpecPilotMic.init({
-      apiBase: "https://specpilot-1.onrender.com",
+      apiBase: window.specPilotApi,
       inputSelector: "#messageInput",
       sendButtonSelector: "#sendButton",
 
@@ -734,5 +297,4 @@
   });
 </script>
 </body>
-
 </html>

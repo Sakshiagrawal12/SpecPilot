@@ -26,3 +26,6 @@ specpilot-env.ps1
 .env
 .env.*
 #git archive --format=zip --output=SpecPilot.zip HEAD this command is for making the zip file of the project.
+# OAuth client downloads
+client_secret*.json
+google-client.json

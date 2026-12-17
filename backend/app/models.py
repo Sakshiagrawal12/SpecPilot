@@ -642,3 +642,10 @@ class OAuthRefreshToken(Base):
     expires_at = Column(DateTime, nullable=False)
     revoked = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+class SocialIdentity(Base):
+    __tablename__ = "social_identities"
+
+    provider = Column(String(10), primary_key=True)
+    subject = Column(String(255), primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)

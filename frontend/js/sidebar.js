@@ -230,35 +230,22 @@ const selectedProjectName =
     );
 
 
-// --------------------------------------------------------
-// SHOW PROJECT NAME
-// --------------------------------------------------------
-
-if (
-    projectNameElement &&
-    selectedProjectName
-) {
-
-    projectNameElement.textContent =
-        selectedProjectName;
-
+if (projectNameElement && selectedProjectName) {
+    projectNameElement.textContent = selectedProjectName;
 }
 
-// -------------------------------------------------
-// SHOW CURRENT PROJECT NAME
-// -------------------------------------------------
-
-if (
-    projectNameElement &&
-    selectedProjectName
-) {
-
-    projectNameElement.textContent =
-        selectedProjectName;
+const projectPicker = document.getElementById("projectSelect");
+if (projectPicker && projectNameElement) {
+    const displaySelection = () => {
+        const option = projectPicker.selectedOptions[0];
+        projectNameElement.textContent = option?.value
+            ? option.dataset.projectName || option.textContent.trim()
+            : "No project selected";
+    };
+    projectPicker.addEventListener("change", displaySelection);
+    new MutationObserver(displaySelection).observe(projectPicker, { childList: true });
 }
 
-
-// -------------------------------------------------
 // PROJECT TAB NAVIGATION
 // -------------------------------------------------
 // PROJECT TAB
@@ -292,10 +279,10 @@ if (projectTabLink) {
                     "selected_project_id"
                 );
 
-            const currentProjectId =
-                urlProjectId ||
-                storedProjectId ||
-                null;
+            const picker = document.getElementById("projectSelect");
+            const currentProjectId = picker
+                ? picker.value
+                : urlProjectId || storedProjectId || null;
 
             console.log(
                 "PROJECT TAB CLICKED"
@@ -414,6 +401,7 @@ if (projectTabLink) {
                     }
 
                     // Remove authentication
+                    localStorage.removeItem("user_id");
                     localStorage.removeItem(
                         "access_token"
                     );
@@ -440,7 +428,7 @@ if (projectTabLink) {
                     sessionStorage.clear();
 
                     window.location.href =
-                        "login.html";
+                        "../index.html";
                 }
             );
         }
