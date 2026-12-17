@@ -10,7 +10,8 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>SpecPilot - Create Account</title>
+    <script src="./js/config.js"></script>
+<title>SpecPilot - Create Account</title>
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
@@ -547,7 +548,8 @@ signupForm.addEventListener("submit", async function (event) {
     signupButtonText.textContent = "Creating Account...";
 
     try {
-        const response = await fetch("https://specpilot-1.onrender.com/auth/signup", {
+        const server = window.passwordApi;
+        const response = await fetch(server + "/auth/signup", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -561,12 +563,6 @@ signupForm.addEventListener("submit", async function (event) {
 
         const data = await response.json();
 
-        console.log(
-            "Signup response:",
-            response.status,
-            data
-        );
-
         if (!response.ok) {
             showError(data.detail || "Failed to create account. Please try again.");
             signupButton.disabled = false;
@@ -576,9 +572,7 @@ signupForm.addEventListener("submit", async function (event) {
         }
 
         // Save session
-        localStorage.setItem("access_token", data.access_token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-        localStorage.setItem("user_id", data.user_id);
+        window.saveSession(data, server);
 
         signupSuccess.textContent = "Account created successfully! Redirecting to dashboard...";
         signupSuccess.classList.remove("hidden");

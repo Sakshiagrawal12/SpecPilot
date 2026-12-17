@@ -1,161 +1,41 @@
 <!DOCTYPE html>
-<meta charset="UTF-8">
+<html class="h-full bg-background" lang="en">
 
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-<title>SpecPilot - Project Details</title>
+    <script src="../js/config.js"></script>
+    <title>SpecPilot - Project details</title>
 
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
 
-<!-- =====================================================
-     FONTS
-====================================================== -->
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
 
-<link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet"
+    />
 
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-<!-- =====================================================
-     MATERIAL SYMBOLS
-====================================================== -->
-
-<link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0"
-    rel="stylesheet"
->
-
-
-<!-- =====================================================
-     TAILWIND
-====================================================== -->
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<script>
-
-    tailwind.config = {
-
-        theme: {
-
-            extend: {
-
-                colors: {
-
-                    primary: "#4f46e5",
-
-                    "primary-container": "#e0e7ff",
-
-                    secondary: "#7c3aed",
-
-                    "secondary-container": "#ede9fe",
-
-                    surface: "#f8fafc",
-
-                    "surface-container-low":
-                        "#f1f5f9",
-
-                    "surface-container":
-                        "#e2e8f0",
-
-                    "surface-container-high":
-                        "#cbd5e1",
-
-                    "surface-container-lowest":
-                        "#ffffff",
-
-                    "on-surface": "#0f172a",
-
-                    "on-surface-variant":
-                        "#64748b",
-
-                    outline: "#94a3b8",
-
-                    "outline-variant":
-                        "#cbd5e1"
-                },
-
-
-                fontFamily: {
-
-                    headline: [
-                        "Plus Jakarta Sans",
-                        "sans-serif"
-                    ],
-
-                    body: [
-                        "Hanken Grotesk",
-                        "sans-serif"
-                    ]
-                }
-
-            }
-        }
-    };
-
-</script>
-
-
-<!-- =====================================================
-     PAGE STYLES
-====================================================== -->
-
+    <script src="../js/workspace-theme.js"></script>
+    <link rel="stylesheet" href="../css/workspace.css">
 <style>
-
-    html,
-    body {
-        min-height: 100%;
-    }
-
-
-    body {
-        font-family:
-            "Hanken Grotesk",
-            sans-serif;
-
-        background:
-            #f8fafc;
-
-        color:
-            #0f172a;
-    }
-
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-family:
-            "Plus Jakarta Sans",
-            sans-serif;
-    }
-
-
-    .material-symbols-outlined {
-        font-variation-settings:
-            "FILL" 0,
-            "wght" 400,
-            "GRAD" 0,
-            "opsz" 24;
-    }
-
-
-    /* =================================================
-       CONTENT CARD
-    ================================================== */
-
     .content-card {
 
         background:
             #ffffff;
 
         border:
-            1px solid #cbd5e1;
+            1px solid #c7c4d7;
 
         border-radius:
             0.75rem;
@@ -254,7 +134,7 @@
             0.625rem;
 
         background:
-            #4f46e5;
+            #2a14b4;
 
         color:
             #ffffff;
@@ -306,7 +186,7 @@
             #f8fafc;
 
         border:
-            1px solid #cbd5e1;
+            1px solid #c7c4d7;
 
         border-radius:
             0.75rem;
@@ -354,598 +234,29 @@
     }
 
 
-    /* =================================================
-       SIDEBAR
-    ================================================== */
-
-    .sidebar {
-
-        width:
-            260px;
-    }
-
-
-    @media (max-width: 1024px) {
-
-        .sidebar {
-
-            width:
-                220px;
-        }
-
-    }
-
-
-    @media (max-width: 768px) {
-
-        .sidebar {
-
-            display:
-                none;
-        }
-
-    }
-
 </style>
-<!-- =====================================================
-     APPLICATION
-====================================================== -->
-
-<div class="min-h-screen flex">
-
-
-    <!-- =================================================
-         SIDEBAR
-    ================================================== -->
-
-   <!-- =================================================
-     SIDEBAR
-================================================= -->
-
-<aside
-    class="
-        w-sidebar-width
-        h-screen
-        fixed
-        left-0
-        top-0
-        bg-surface-container-lowest
-        border-r
-        border-outline-variant
-        hidden
-        md:flex
-        flex-col
-        z-20
-    "
->
-
-    <!-- =============================================
-         SIDEBAR BRAND
-    ============================================== -->
-
-    <div
-        class="
-            flex
-            items-center
-            gap-3
-            mb-8
-            px-6
-            pt-6
-        "
-    >
-
-        <div
-            class="
-                w-10
-                h-10
-                rounded-full
-                bg-primary-container
-                flex
-                items-center
-                justify-center
-                text-primary
-                flex-shrink-0
-            "
-        >
-
-            <span
-                class="
-                    material-symbols-outlined
-                    text-[22px]
-                "
-            >
-                rocket_launch
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <h1
-                class="
-                    font-headline
-                    text-lg
-                    font-bold
-                    text-primary
-                "
-            >
-                SpecPilot
-            </h1>
-
-
-            <p
-                class="
-                    text-xs
-                    text-on-surface-variant
-                "
-            >
-                AI Project Manager
-            </p>
-
-        </div>
-
-    </div>
-    
-
-    <!-- =============================================
-         NAVIGATION
-    ============================================== -->
-
-    <nav class="flex-1 px-unit-md space-y-1">
-    <a
-                href="dashboard.html"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-            >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    dashboard
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Dashboard
-                </span>
-
-            </a>
-    
-
-        
-
-
-        <a
-                href="project-details.html"
-                class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 border-l-4 border-primary transition-colors duration-200 shadow-sm relative overflow-hidden group"
-             >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    folder_open
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Projects
-                </span>
-
-            </a>
-
-
-        <a
-            class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-         
-              href="agent.html"
-        >
-
-            <span class="material-symbols-outlined">
-                smart_toy
-            </span>
-
-            <span class="font-label-md text-label-md">
-                SpecPilot Agent
-            </span>
-
-        </a>
-
-         <a
-                href="code-spec.html"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-                onclick="openCodeSpec(); return false;"
-                >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    Code
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Code Spec
-                </span>
-
-            </a>
-        <a
-                href="feedback.html"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-            >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    feedback
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Feedback
-                </span>
-
-            </a>
-
-
-
-            <!-- Settings -->
-
-            <a
-                href="#"
-                class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 px-4 py-3 rounded-lg group"
-            >
-
-                <span
-                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors"
-                >
-                    settings
-                </span>
-
-                <span class="font-label-md text-label-md">
-                    Settings
-                </span>
-
-            </a>
-
-    </nav>
-
-
-    <!-- =============================================
-         NEW PROJECT BUTTON
-    ============================================== -->
-
-    <div
-        class="
-            px-4
-            pb-6
-        "
-    >
-
-        <button
-            id="newProjectBtn"
-            type="button"
-            class="
-                w-full
-                flex
-                items-center
-                justify-center
-                gap-2
-                px-4
-                py-3
-                rounded-lg
-                bg-primary
-                text-white
-                font-semibold
-                hover:opacity-90
-                transition
-            "
-        >
-
-            <span
-                class="
-                    material-symbols-outlined
-                "
-            >
-                add
-            </span>
-
-            <span>
-                New Project
-            </span>
-
-        </button>
-
-    </div>
-
-</aside>
-
-
-    <!-- =================================================
-         MAIN AREA
-    ================================================== -->
-
-   <main
-    class="
-        flex-1
-        min-w-0
-        flex
-        flex-col
-        md:ml-[200px]
-    "
->
-
-
-        <!-- =============================================
-             TOP HEADER
-        ============================================== -->
-
-        <header
-            class="
-                h-20
-                bg-white
-                border-b
-                border-outline-variant
-                flex
-                items-center
-                justify-between
-                px-6
-                lg:px-10
-                flex-shrink-0
-            "
-        >
-
-            <!-- Left -->
-
-            <div
-                class="
-                    flex
-                    items-center
-                    gap-4
-                    min-w-0
-                "
-            >
-
-                <button
-                    id="backButton"
-                    type="button"
-                    class="
-                        w-10
-                        h-10
-                        rounded-lg
-                        border
-                        border-outline-variant
-                        flex
-                        items-center
-                        justify-center
-                        hover:bg-surface-container-low
-                        transition
-                        flex-shrink-0
-                    "
-                >
-
-                    <span
-                        class="
-                            material-symbols-outlined
-                        "
-                    >
-                        arrow_back
-                    </span>
-
-                </button>
-
-
-                <div class="min-w-0">
-
-                    <div
-                        class="
-                            text-xs
-                            text-on-surface-variant
-                            truncate
-                        "
-                    >
-                        Projects /
-                        <span
-                            id="breadcrumbProjectName"
-                        >
-                            Project
-                        </span>
-                    </div>
-
-
-                    <h1
-                        id="projectName"
-                        class="
-                            text-xl
-                            font-bold
-                            font-headline
-                            truncate
-                        "
-                    >
-                        Project
-                    </h1>
-
-                </div>
-
-            </div>
-
-
-            <!-- User Profile -->
-
-            <div class="relative">
-
-                <button
-                    id="userProfileBtn"
-                    type="button"
-                    class="
-                        flex
-                        items-center
-                        gap-3
-                        px-3
-                        py-2
-                        rounded-lg
-                        hover:bg-surface-container-low
-                        transition
-                    "
-                >
-
-                    <div
-                        id="userProfileInitial"
-                        class="
-                            w-9
-                            h-9
-                            rounded-full
-                            bg-primary
-                            text-white
-                            flex
-                            items-center
-                            justify-center
-                            font-semibold
-                        "
-                    >
-                        U
-                    </div>
-
-
-                    <div
-                        class="
-                            hidden
-                            sm:block
-                            text-left
-                        "
-                    >
-
-                        <div
-                            id="userName"
-                            class="
-                                text-sm
-                                font-semibold
-                            "
-                        >
-                            User
-                        </div>
-
-                    </div>
-
-
-                    <span
-                        id="profileArrow"
-                        class="
-                            material-symbols-outlined
-                            transition-transform
-                        "
-                    >
-                        expand_more
-                    </span>
-
-                </button>
-
-
-                <!-- Profile Dropdown -->
-
-                <div
-                    id="profileDropdown"
-                    class="
-                        hidden
-                        absolute
-                        right-0
-                        top-full
-                        mt-2
-                        w-64
-                        bg-white
-                        border
-                        border-outline-variant
-                        rounded-xl
-                        shadow-xl
-                        z-50
-                        overflow-hidden
-                    "
-                >
-
-                    <div
-                        class="
-                            px-5
-                            py-4
-                            border-b
-                            border-outline-variant
-                        "
-                    >
-
-                        <div
-                            id="dropdownUserName"
-                            class="
-                                font-semibold
-                            "
-                        >
-                            User
-                        </div>
-
-
-                        <div
-                            id="dropdownUserEmail"
-                            class="
-                                text-sm
-                                text-on-surface-variant
-                                mt-1
-                            "
-                        >
-                            User account
-                        </div>
-
-                    </div>
-
-
-                    <button
-                        id="signOutBtn"
-                        type="button"
-                        class="
-                            w-full
-                            flex
-                            items-center
-                            gap-3
-                            px-5
-                            py-3
-                            text-left
-                            text-red-600
-                            hover:bg-red-50
-                            transition
-                        "
-                    >
-
-                        <span
-                            class="
-                                material-symbols-outlined
-                            "
-                        >
-                            logout
-                        </span>
-
-                        Sign Out
-
-                    </button>
-
-                </div>
-
-            </div>
-
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex text-body-md overflow-x-hidden">
+    <div class="flex-1 flex flex-col min-h-screen md:ml-sidebar-width mobile-main-content">
+        <header class="sticky top-0 z-10 flex items-center gap-3 px-margin-mobile md:px-margin-desktop py-3 bg-surface-container-lowest/90 backdrop-blur border-b border-outline-variant">
+            <button type="button" id="backButton" class="flex items-center gap-2 text-on-surface-variant hover:text-primary font-label-md text-label-md">
+                <span class="material-symbols-outlined text-[20px]">arrow_back</span>Dashboard
+            </button>
         </header>
+        <script src="../js/auth.js"></script>
+        <script src="../js/workspace-nav.js"></script>
+        <script src="../js/sidebar.js"></script>
 
-
-        <!-- =============================================
-             PAGE CONTENT
-        ============================================== -->
-
-        <div
-            class="
-                flex-1
-                overflow-y-auto
-                px-6
-                lg:px-10
-                py-8
-            "
-        >
-
-
-            <!-- =========================================
-                 LOADING STATE
-            ========================================== -->
-
-            <div
+        <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div class="min-w-0">
+        <h2 class="font-headline-xl text-headline-xl text-on-surface break-words"><span id="projectName">Project Details</span></h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">Project details</p>
+    </div>
+    <div class="flex flex-wrap gap-2 shrink-0"><a id="editProjectLink" class="workspace-secondary" href="edit-project.html">Edit Project</a><a id="projectFeedbackLink" class="workspace-primary" href="feedback.html">Feedback</a></div>
+</div>
+<div
                 id="loadingState"
                 class="
                     min-h-[400px]
@@ -1071,7 +382,7 @@
                         bg-white
                         border
                         border-outline-variant
-                        rounded-2xl
+                        rounded-xl
                         p-6
                         lg:p-8
                     "
@@ -1101,13 +412,11 @@
 
                                 <h2
                                     class="
-                                        text-2xl
-                                        lg:text-3xl
-                                        font-bold
-                                        font-headline
+                                        text-headline-md
+                                        font-headline-md
                                     "
                                 >
-                                    Project Details
+                                    Project overview
                                 </h2>
 
 
@@ -1264,7 +573,7 @@
                                 class="
                                     text-2xl
                                     font-bold
-                                    font-headline
+                                    font-headline-md
                                 "
                             >
                                 Project Description
@@ -1340,7 +649,7 @@
                                 class="
                                     text-lg
                                     font-bold
-                                    font-headline
+                                    font-headline-md
                                 "
                             >
                                 Original Project Information
@@ -1515,7 +824,7 @@
                                 class="
                                     text-lg
                                     font-bold
-                                    font-headline
+                                    font-headline-md
                                 "
                             >
                                 AI Generated Description
@@ -1765,7 +1074,7 @@
                                 Edit
                             </button>
                         </div>
-                                
+
 
 
                                 <div
@@ -1852,7 +1161,7 @@
                                 class="
                                     text-2xl
                                     font-bold
-                                    font-headline
+                                    font-headline-md
                                 "
                             >
                                 Product Requirements Document
@@ -2170,7 +1479,7 @@
         <button
             type="button"
             id="convertWorkflowDiagramBtn"
-            class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-primary text-primary hover:bg-primary-container transition-colors flex items-center gap-1.5"
+            class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-primary text-primary hover:bg-primary-fixed transition-colors flex items-center gap-1.5"
         >
 
             <span class="material-symbols-outlined text-[16px]">
@@ -2206,7 +1515,7 @@
     ></div>
 
 </article>
-                       
+
 
 
                         <!-- Business Rules -->
@@ -2406,7 +1715,7 @@
                                 class="
                                     text-2xl
                                     font-bold
-                                    font-headline
+                                    font-headline-md
                                 "
                             >
                                 Project Tasks
@@ -2560,7 +1869,7 @@
                                 class="
                                     text-2xl
                                     font-bold
-                                    font-headline
+                                    font-headline-md
                                 "
                             >
                                 Sprint Plan
@@ -2673,23 +1982,8 @@
 
 
             </div>
-
-        </div>
-
-    </main>
-
-</div>
-
-
-<!-- =====================================================
-     AUTH
-====================================================== -->
-
-<script
-    type="module"
-    src="../js/auth.js"
-></script>
-
+        </main>
+    </div>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
 <!-- Mermaid.js converts Mermaid syntax into SVG diagrams -->
@@ -2703,9 +1997,7 @@
 ====================================================== -->
 <script
     type="module"
-    src="./js/project-details/prd.js"
-></script>
-<script
-    type="module"
     src="../js/project-details/project-details.js"
 ></script>
+</body>
+</html>

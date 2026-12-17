@@ -33,25 +33,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const sendIcon =
         document.getElementById("sendIcon");
  
-    const newProjectButton =
-        document.getElementById("newProjectButton");
- 
     const generatePrdButton =
         document.getElementById("generatePrdButton");
- 
-    const userProfileName =
-        document.getElementById("userProfileName");
- 
-    const userProfileInitial =
-        document.getElementById("userProfileInitial");
- 
  
     // ========================================================
     // CONFIGURATION
     // ========================================================
  
     const API_BASE_URL =
-        "https://specpilot-1.onrender.com";
+        window.specPilotApi;
  
  
     // ========================================================
@@ -358,25 +348,6 @@ document.addEventListener("DOMContentLoaded", () => {
  
  
     // ========================================================
-    // NEW PROJECT BUTTON
-    // ========================================================
- 
-    if (newProjectButton) {
- 
-        newProjectButton.addEventListener(
-            "click",
-            () => {
- 
-                window.location.href =
-                    "create-project.html";
- 
-            }
-        );
- 
-    }
- 
- 
-    // ========================================================
     // INITIALIZE
     // ========================================================
  
@@ -404,13 +375,6 @@ async function initializeAgent() {
     );
  
     try {
- 
-        // ------------------------------------------------
-        // USER
-        // ------------------------------------------------
- 
-        loadUserProfile();
- 
  
         // ------------------------------------------------
         // LOAD PROJECTS
@@ -610,97 +574,6 @@ function saveMessage(role, message) {
 }
  
     // ========================================================
-    // LOAD USER PROFILE
-    // ========================================================
- 
-    function loadUserProfile() {
- 
-        try {
- 
-            const userString =
-                localStorage.getItem("user");
- 
- 
-            console.log(
-                "USER FROM LOCAL STORAGE:",
-                userString
-            );
- 
- 
-            if (!userString) {
- 
-                console.warn(
-                    "No user object found in localStorage."
-                );
- 
-                return;
- 
-            }
- 
- 
-            const user =
-                JSON.parse(userString);
- 
- 
-            console.log(
-                "PARSED USER:",
-                user
-            );
- 
- 
-            const userName =
-                user.name ||
-                user.username ||
-                user.full_name ||
-                user.fullName ||
-                user.email ||
-                "User";
- 
- 
-            // ------------------------------------------------
-            // PROFILE NAME
-            // ------------------------------------------------
- 
-            if (userProfileName) {
- 
-                userProfileName.textContent =
-                    userName;
- 
-            }
- 
- 
-            // ------------------------------------------------
-            // PROFILE INITIAL
-            // ------------------------------------------------
- 
-            if (userProfileInitial) {
- 
-                userProfileInitial.textContent =
-                    userName
-                        .charAt(0)
-                        .toUpperCase();
- 
-            }
- 
- 
-            console.log(
-                "DISPLAYED USER NAME:",
-                userName
-            );
- 
-        }
- 
-        catch (error) {
- 
-            console.error(
-                "USER PROFILE ERROR:",
-                error
-            );
- 
-        }
- 
-    }
-// ========================================================
 // LOAD PROJECTS
 // ========================================================
  

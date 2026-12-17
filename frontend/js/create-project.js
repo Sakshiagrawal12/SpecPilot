@@ -7,7 +7,7 @@ console.log("=================================");
 // CONFIGURATION
 // =========================================================
 
-const API_URL = "https://specpilot-1.onrender.com";
+const API_URL = window.specPilotApi;
 
 
 // =========================================================
@@ -54,13 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return;
     }
-
-
-    // =========================================================
-    // USER PROFILE
-    // =========================================================
-
-    loadUserProfile();
 
 
     // =========================================================
@@ -402,114 +395,4 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     }
-
-
-    // =========================================================
-    // USER PROFILE
-    // =========================================================
-
-    function loadUserProfile() {
-
-        try {
-
-            const userString =
-                localStorage.getItem("user");
-
-
-            console.log(
-                "USER FROM LOCAL STORAGE:",
-                userString
-            );
-
-
-            if (!userString) {
-
-                console.warn(
-                    "No user information found in localStorage."
-                );
-
-                return;
-
-            }
-
-
-            const user =
-                JSON.parse(userString);
-
-
-            const name =
-                user.name ||
-                user.username ||
-                user.full_name ||
-                user.fullName ||
-                user.email ||
-                "User";
-
-
-            const email =
-                user.email ||
-                "";
-
-
-            const initial =
-                name
-                    .charAt(0)
-                    .toUpperCase();
-
-
-            const nameElement =
-                document.getElementById(
-                    "userProfileName"
-                );
-
-
-            if (nameElement) {
-
-                nameElement.textContent =
-                    name;
-
-            }
-
-
-            const initialElement =
-                document.getElementById(
-                    "userProfileInitial"
-                );
-
-
-            if (initialElement) {
-
-                initialElement.textContent =
-                    initial;
-
-            }
-
-
-            const emailElement =
-                document.getElementById(
-                    "userEmail"
-                );
-
-
-            if (emailElement) {
-
-                emailElement.textContent =
-                    email;
-
-            }
-
-
-        }
-
-        catch (error) {
-
-            console.error(
-                "USER PROFILE ERROR:",
-                error
-            );
-
-        }
-
-    }
-
 });
